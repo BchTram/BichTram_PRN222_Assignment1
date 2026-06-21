@@ -1,0 +1,63 @@
+﻿@model PhamNgoBichTramMVC.Models.SystemAccountEditViewModel
+
+<form method="post"
+      asp-action="@(Model.AccountID == 0 ? "Create" : "Edit")"
+      onsubmit="event.preventDefault(); appModal.submit(this);">
+    @Html.AntiForgeryToken()
+
+    @if (Model.AccountID != 0)
+    {
+        <input type="hidden" asp-for="AccountID" />
+    }
+
+    <div class="row g-3">
+        <div class="col-md-3">
+            <label asp-for="AccountID" class="form-label"></label>
+            @if (Model.AccountID != 0)
+            {
+                <input asp-for="AccountID" class="form-control" readonly="readonly" />
+            }
+            else
+            {
+                <input asp-for="AccountID" class="form-control" />
+            }
+            <span asp-validation-for="AccountID" class="text-danger"></span>
+        </div>
+        <div class="col-md-9">
+            <label asp-for="AccountName" class="form-label"></label>
+            <input asp-for="AccountName" class="form-control" />
+            <span asp-validation-for="AccountName" class="text-danger"></span>
+        </div>
+        <div class="col-md-8">
+            <label asp-for="AccountEmail" class="form-label"></label>
+            <input asp-for="AccountEmail" class="form-control" />
+            <span asp-validation-for="AccountEmail" class="text-danger"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="AccountRole" class="form-label"></label>
+            <select asp-for="AccountRole" class="form-select">
+                <option value="">(select)</option>
+                <option value="1">Staff</option>
+                <option value="2">Lecturer</option>
+            </select>
+            <span asp-validation-for="AccountRole" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="AccountPassword" class="form-label"></label>
+            <input asp-for="AccountPassword" class="form-control" />
+            <span asp-validation-for="AccountPassword" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mt-4 d-flex justify-content-end gap-2">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+    </div>
+</form>
+
+<script>
+    // Enable unobtrusive validation on dynamically loaded content
+    if (window.jQuery && window.jQuery.validator && window.jQuery.validator.unobtrusive) {
+        window.jQuery.validator.unobtrusive.parse(document.currentScript.parentElement);
+    }
+</script>

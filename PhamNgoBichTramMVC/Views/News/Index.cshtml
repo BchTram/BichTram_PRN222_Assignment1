@@ -1,0 +1,40 @@
+﻿@model List<BusinessObjects.Models.NewsArticle>
+@{
+    ViewData["Title"] = "News";
+    var q = (string?)ViewData["Query"];
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="mb-0">Active News</h3>
+    <form class="d-flex" method="get">
+        <input class="form-control me-2" name="q" value="@q" placeholder="Search..." />
+        <button class="btn btn-outline-primary" type="submit">Search</button>
+    </form>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">No articles found.</div>
+}
+else
+{
+    <div class="list-group">
+        @foreach (var n in Model)
+        {
+            <a class="list-group-item list-group-item-action" asp-action="Details" asp-route-id="@n.NewsArticleID">
+                <div class="d-flex justify-content-between">
+                    <div class="fw-semibold">@n.Headline</div>
+                    <div class="text-muted small">@n.CreatedDate?.ToString("yyyy-MM-dd")</div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(n.NewsTitle))
+                {
+                    <div class="text-muted small">@n.NewsTitle</div>
+                }
+                <div class="small">
+                    <span class="badge bg-secondary">@n.Category?.CategoryName</span>
+                </div>
+            </a>
+        }
+    </div>
+}
+

@@ -1,0 +1,54 @@
+﻿@model PhamNgoBichTramMVC.Models.ReportViewModel
+@{
+    ViewData["Title"] = "Report";
+}
+
+<h3 class="mb-3">News Report</h3>
+
+<form method="post" class="row g-3 align-items-end mb-3">
+    @Html.AntiForgeryToken()
+    <div class="col-md-3">
+        <label asp-for="StartDate" class="form-label">Start date</label>
+        <input asp-for="StartDate" class="form-control" type="date" />
+    </div>
+    <div class="col-md-3">
+        <label asp-for="EndDate" class="form-label">End date</label>
+        <input asp-for="EndDate" class="form-control" type="date" />
+    </div>
+    <div class="col-md-3">
+        <button class="btn btn-primary" type="submit">Generate</button>
+    </div>
+    <div class="col-12">
+        <div class="text-danger">@Html.ValidationSummary()</div>
+    </div>
+</form>
+
+@if (Model.Items.Count > 0)
+{
+    <table class="table table-sm table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>ID</th>
+                <th>Headline</th>
+                <th>Category</th>
+                <th>Created By</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var n in Model.Items)
+            {
+                <tr>
+                    <td class="text-muted">@n.CreatedDate?.ToString("yyyy-MM-dd")</td>
+                    <td>@n.NewsArticleID</td>
+                    <td class="fw-semibold">@n.Headline</td>
+                    <td>@n.Category?.CategoryName</td>
+                    <td>@n.CreatedBy?.AccountEmail</td>
+                    <td>@(n.NewsStatus == true ? "Active" : "Inactive")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

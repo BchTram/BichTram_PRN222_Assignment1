@@ -1,0 +1,43 @@
+﻿@model PhamNgoBichTramMVC.Models.ProfileEditViewModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+@if (TempData["Ok"] is string ok && !string.IsNullOrWhiteSpace(ok))
+{
+    <div class="alert alert-success">@ok</div>
+}
+
+<h3 class="mb-3">My Profile</h3>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="AccountID" />
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <label asp-for="AccountName" class="form-label"></label>
+            <input asp-for="AccountName" class="form-control" />
+            <span asp-validation-for="AccountName" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="AccountEmail" class="form-label"></label>
+            <input asp-for="AccountEmail" class="form-control" />
+            <span asp-validation-for="AccountEmail" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="AccountPassword" class="form-label"></label>
+            <input asp-for="AccountPassword" class="form-control" />
+            <span asp-validation-for="AccountPassword" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button class="btn btn-primary" type="submit">Save</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

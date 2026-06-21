@@ -1,0 +1,37 @@
+﻿@model List<BusinessObjects.Models.NewsArticle>
+@{
+    ViewData["Title"] = "My History";
+}
+
+<h3 class="mb-3">News History (Created by me)</h3>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info">You haven't created any news articles yet.</div>
+}
+else
+{
+    <table class="table table-sm table-striped align-middle">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Headline</th>
+                <th>Category</th>
+                <th>Status</th>
+                <th>Created</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var n in Model)
+            {
+                <tr>
+                    <td>@n.NewsArticleID</td>
+                    <td class="fw-semibold">@n.Headline</td>
+                    <td>@n.Category?.CategoryName</td>
+                    <td>@(n.NewsStatus == true ? "Active" : "Inactive")</td>
+                    <td class="text-muted">@n.CreatedDate?.ToString("yyyy-MM-dd")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

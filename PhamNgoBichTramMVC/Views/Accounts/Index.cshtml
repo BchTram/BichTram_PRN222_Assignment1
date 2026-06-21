@@ -1,0 +1,56 @@
+﻿@model List<BusinessObjects.Models.SystemAccount>
+@{
+    ViewData["Title"] = "Accounts";
+    var q = (string?)ViewData["Query"];
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="mb-0">Accounts</h3>
+    <div class="d-flex gap-2">
+        <form class="d-flex" method="get">
+            <input class="form-control me-2" name="q" value="@q" placeholder="Search..." />
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+        <button class="btn btn-primary" type="button"
+                onclick="appModal.open('@Url.Action("Create")','Create account')">
+            Create
+        </button>
+    </div>
+</div>
+
+<table class="table table-sm table-striped align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.AccountID</td>
+                <td>@a.AccountName</td>
+                <td>@a.AccountEmail</td>
+                <td>@a.AccountRole</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary" type="button"
+                            onclick="appModal.open('@Url.Action("Edit", new { id = a.AccountID })','Edit account')">
+                        Edit
+                    </button>
+                    <form asp-action="Delete" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this account?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@a.AccountID" />
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+

@@ -1,0 +1,57 @@
+﻿@model List<BusinessObjects.Models.NewsArticle>
+@{
+    ViewData["Title"] = "News Articles";
+    var q = (string?)ViewData["Query"];
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="mb-0">News Articles</h3>
+    <div class="d-flex gap-2">
+        <form class="d-flex" method="get">
+            <input class="form-control me-2" name="q" value="@q" placeholder="Search..." />
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+        <button class="btn btn-primary" type="button"
+                onclick="appModal.open('@Url.Action("Create")','Create article')">
+            Create
+        </button>
+    </div>
+</div>
+
+<table class="table table-sm table-striped align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Headline</th>
+            <th>Category</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var n in Model)
+        {
+            <tr>
+                <td>@n.NewsArticleID</td>
+                <td class="fw-semibold">@n.Headline</td>
+                <td>@n.Category?.CategoryName</td>
+                <td>@(n.NewsStatus == true ? "Active" : "Inactive")</td>
+                <td class="text-muted">@n.CreatedDate?.ToString("yyyy-MM-dd")</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary" type="button"
+                            onclick="appModal.open('@Url.Action("Edit", new { id = n.NewsArticleID })','Edit article')">
+                        Edit
+                    </button>
+                    <form asp-action="Delete" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this article?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@n.NewsArticleID" />
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

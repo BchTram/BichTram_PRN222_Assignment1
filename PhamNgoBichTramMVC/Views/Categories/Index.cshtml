@@ -1,0 +1,62 @@
+﻿@model List<BusinessObjects.Models.Category>
+@{
+    ViewData["Title"] = "Categories";
+    var q = (string?)ViewData["Query"];
+}
+
+@if (TempData["Error"] is string err && !string.IsNullOrWhiteSpace(err))
+{
+    <div class="alert alert-warning">@err</div>
+}
+
+<div class="d-flex align-items-center justify-content-between mb-3">
+    <h3 class="mb-0">Categories</h3>
+    <div class="d-flex gap-2">
+        <form class="d-flex" method="get">
+            <input class="form-control me-2" name="q" value="@q" placeholder="Search..." />
+            <button class="btn btn-outline-primary" type="submit">Search</button>
+        </form>
+        <button class="btn btn-primary" type="button"
+                onclick="appModal.open('@Url.Action("Create")','Create category')">
+            Create
+        </button>
+    </div>
+</div>
+
+<table class="table table-sm table-striped align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th>Parent</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.CategoryID</td>
+                <td>@c.CategoryName</td>
+                <td class="text-muted">@c.CategoryDesciption</td>
+                <td>@c.ParentCategoryID</td>
+                <td>@(c.IsActive == true ? "Active" : "Inactive")</td>
+                <td class="text-end">
+                    <button class="btn btn-sm btn-outline-secondary" type="button"
+                            onclick="appModal.open('@Url.Action("Edit", new { id = c.CategoryID })','Edit category')">
+                        Edit
+                    </button>
+                    <form asp-action="Delete" method="post" class="d-inline"
+                          onsubmit="return confirm('Delete this category?');">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="id" value="@c.CategoryID" />
+                        <button class="btn btn-sm btn-outline-danger" type="submit">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
