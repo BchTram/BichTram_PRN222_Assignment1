@@ -35,7 +35,20 @@
                 <td>@a.AccountID</td>
                 <td>@a.AccountName</td>
                 <td>@a.AccountEmail</td>
-                <td>@a.AccountRole</td>
+                <td>
+                    @if (a.AccountRole == 1)
+                    {
+                        <span>Staff</span>
+                    }
+                    else if (a.AccountRole == 2)
+                    {
+                        <span>Lecturer</span>
+                    }
+                    else
+                    {
+                        <span>@a.AccountRole</span>
+                    }
+                </td>
                 <td class="text-end">
                     <button class="btn btn-sm btn-outline-secondary" type="button"
                             onclick="appModal.open('@Url.Action("Edit", new { id = a.AccountID })','Edit account')">
@@ -52,5 +65,3 @@
         }
     </tbody>
 </table>
-
-

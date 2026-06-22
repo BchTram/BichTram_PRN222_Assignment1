@@ -1,0 +1,16 @@
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\bin\Debug\net8.0\DataAccessObjects.deps.json
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\bin\Debug\net8.0\DataAccessObjects.dll
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\bin\Debug\net8.0\DataAccessObjects.pdb
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\bin\Debug\net8.0\BusinessObjects.dll
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\bin\Debug\net8.0\BusinessObjects.pdb
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.csproj.AssemblyReference.cache
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.AssemblyInfoInputs.cache
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.AssemblyInfo.cs
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.csproj.CoreCompileInputs.cache
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.sourcelink.json
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAcce.79975846.Up2Date
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.dll
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\refint\DataAccessObjects.dll
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\DataAccessObjects.pdb
+C:\Users\USER\Documents\Visual Studio 2022\CodeC\PhamNgoBichTram_SE19B_A01\DataAccessObjects\obj\Debug\net8.0\ref\DataAccessObjects.dll

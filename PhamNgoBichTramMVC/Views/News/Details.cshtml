@@ -1,6 +1,38 @@
-﻿@{
-    ViewData["Title"] = "Privacy Policy";
+﻿@model BusinessObjects.Models.NewsArticle
+@{
+    ViewData["Title"] = "News Details";
 }
-<h1>@ViewData["Title"]</h1>
 
-<p>Use this page to detail your site's privacy policy.</p>
+<div class="mb-3">
+    <a class="btn btn-sm btn-outline-secondary" asp-action="Index">Back</a>
+</div>
+
+<h2 class="mb-1">@Model.Headline</h2>
+<div class="text-muted mb-3">
+    <span class="me-2">@Model.CreatedDate?.ToString("yyyy-MM-dd")</span>
+    <span class="badge bg-secondary">@Model.Category?.CategoryName</span>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.NewsTitle))
+{
+    <h5 class="text-muted">@Model.NewsTitle</h5>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.NewsSource))
+{
+    <div class="mb-3"><strong>Source:</strong> @Model.NewsSource</div>
+}
+
+<div class="mb-4" style="white-space: pre-wrap">@Model.NewsContent</div>
+
+@if (Model.NewsTags.Count > 0)
+{
+    <div class="mb-2"><strong>Tags:</strong></div>
+    <div class="d-flex flex-wrap gap-2">
+        @foreach (var t in Model.NewsTags.Select(nt => nt.Tag).Where(t => t.TagName != null))
+        {
+            <span class="badge bg-light text-dark border">@t.TagName</span>
+        }
+    </div>
+}
+
